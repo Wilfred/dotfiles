@@ -24,7 +24,7 @@ def display_path(path):
 
 
 def colour_status(status):
-    if status == "linked":
+    if status in ("linked", "relinked"):
         colour = GREEN
     elif status == "already linked":
         colour = CYAN
@@ -39,11 +39,31 @@ class FileExists(OSError):
     pass
 
 
+DOTFILES_PATH = os.path.dirname(os.path.realpath(__file__))
+
+
+def points_into_dotfiles(link_path):
+    """Is this a symlink to somewhere inside this repository?"""
+    destination = os.path.join(os.path.dirname(link_path), os.readlink(link_path))
+    destination = os.path.normpath(destination)
+    return os.path.commonpath([destination, DOTFILES_PATH]) == DOTFILES_PATH
+
+
 def create_symlink(source_path, target, overwrite=False):
+    """Symlink target to source_path, returning a status string.
+
+    Existing symlinks into this repository are always replaced.
+    """
+    status = "linked"
+
     if os.path.islink(target) and os.readlink(target) == source_path:
         raise FileExists("already linked")
 
-    if os.path.exists(target):
+    if os.path.islink(target) and points_into_dotfiles(target):
+        os.unlink(target)
+        status = "relinked"
+
+    elif os.path.exists(target):
         if overwrite:
             os.unlink(target)
         elif os.path.islink(target):
@@ -65,6 +85,7 @@ def create_symlink(source_path, target, overwrite=False):
         os.makedirs(target_parent)
 
     os.symlink(source_path, target)
+    return status
 
 
 # Files in this repository named dot_foo are linked to ~/.foo.
@@ -134,8 +155,7 @@ def link_configuration(source_path, target, overwrite=False):
         return
 
     try:
-        create_symlink(source_path, target, overwrite)
-        status = "linked"
+        status = create_symlink(source_path, target, overwrite)
     except FileExists as e:
         status = str(e)
     yield target, status
@@ -144,8 +164,7 @@ def link_configuration(source_path, target, overwrite=False):
 if __name__ == "__main__":
     home_path = os.path.expanduser("~")
 
-    script_path = os.path.realpath(__file__)
-    dotfiles_path = os.path.dirname(script_path)
+    dotfiles_path = DOTFILES_PATH
 
     overwrite = False
     if "--force" in sys.argv:
@@ -170,7 +189,7 @@ if __name__ == "__main__":
         target_path = os.path.join(bin_target_dir, file_name)
 
         try:
-            create_symlink(source_path, target_path, overwrite)
-            print("%s: %s" % (display_path(target_path), colour_status("linked")))
+            status = create_symlink(source_path, target_path, overwrite)
+            print("%s: %s" % (display_path(target_path), colour_status(status)))
         except FileExists as e:
             print("%s: %s" % (display_path(target_path), colour_status(str(e))))

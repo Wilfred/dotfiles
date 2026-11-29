@@ -19,6 +19,8 @@ If you have old configuration you want to wipe, pass `--force` to make_links:
 
 make_links will symlink any file whose name is `dot_FOO` or
 `dot_FOO/BAR` to `~/.FOO` or `~/.FOO/BAR` respectively.
+Existing symlinks into this repo are always replaced, but other files
+are only replaced with `--force`.
 
 ## Nix packages
 
