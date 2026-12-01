@@ -49,3 +49,14 @@ it does not authorize merging PRs or cleaning unrelated work.
 
 Finish with what was removed, what was retained and why, the surviving checkout,
 and any shared-memory updates or sync failures.
+
+After the summary, end the final response with this large ASCII banner in a
+fenced code block so completion is obvious at a glance:
+
+```text
+DDDD    OOO   N   N  EEEEE
+D   D  O   O  NN  N  E
+D   D  O   O  N N N  EEEE
+D   D  O   O  N  NN  E
+DDDD    OOO   N   N  EEEEE
+```
