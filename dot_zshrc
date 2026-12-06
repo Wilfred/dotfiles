@@ -5,7 +5,7 @@ alias ls='ls -GF --color=auto'
 # http://stackoverflow.com/a/2534676
 autoload -U colors && colors
 
-# # Open new terminals in the same directory as the current terminal.
+# Open new terminals in the same directory as the current terminal.
 if [ -f /etc/profile.d/vte.sh ]; then
     source /etc/profile.d/vte.sh
 fi
