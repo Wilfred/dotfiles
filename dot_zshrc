@@ -233,4 +233,9 @@ gco() {
 export SHAI_API_PROVIDER=codex
 alias shai='shell-ai suggest'
 
+# Load machine-specific configuration, if any.
+if [ -f ~/.zshrc.local ]; then
+    source ~/.zshrc.local
+fi
+
 export SSH_AUTH_SOCK=$XDG_RUNTIME_DIR/gcr/ssh
