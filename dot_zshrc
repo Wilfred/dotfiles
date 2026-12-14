@@ -52,18 +52,6 @@ REPORTTIME=10
 autoload -U select-word-style
 select-word-style bash
 
-# Enable syntax highlighting from the system package. For example, the Fedora package
-# can be installed with `sudo dnf install zsh-syntax-highlighting`
-if [ -f /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]; then
-    source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-fi
-if [ -f /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]; then
-    source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-fi
-if [ -f /usr/local/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]; then
-    source /usr/local/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-fi
-
 if command -v fzf >/dev/null 2>&1; then
     # Set up fzf key bindings and fuzzy completion.
     source <(fzf --zsh)
@@ -85,6 +73,20 @@ export FZF_DEFAULT_COMMAND='rg --files'
 
 if [ -f ~/.zsh-autosuggestions.zsh ]; then
     source ~/.zsh-autosuggestions.zsh
+fi
+
+# Enable syntax highlighting from the system package. For example, the Fedora package
+# can be installed with `sudo dnf install zsh-syntax-highlighting`.
+# Sourced after other ZLE plugins (like fzf and zsh-autosuggestions) and before
+# zsh-history-substring-search.
+if [ -f /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]; then
+    source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+fi
+if [ -f /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]; then
+    source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+fi
+if [ -f /usr/local/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]; then
+    source /usr/local/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 fi
 
 if [ -f ~/.zsh-history-substring-search.zsh ]; then
